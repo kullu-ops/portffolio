@@ -1,0 +1,191 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact{% endblock %}
+
+{% block content %}
+    <style>
+    :root {
+        --bg-color: #0d0f12;
+        --card-bg: #14171c;
+        --text-primary: #ffffff;
+        --text-secondary: #a0aec0;
+        --accent-color: #d4af37; /* Warm gold matching image_b0e25c.png */
+        --accent-hover: #b8962e;
+        --border-color: #2d3748;
+        --input-bg: #1a1f26;
+    }
+
+    body {
+        background-color: var(--bg-color);
+        color: var(--text-primary);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+
+    .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 60px 20px;
+    }
+
+    .contact-wrapper {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        align-items: center;
+    }
+
+    /* Image Styling */
+    .contact-image-container {
+        width: 100%;
+        height: 100%;
+        min-height: 450px;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .contact-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    /* Form Styling */
+    .contact-form-container {
+        background-color: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 40px;
+    }
+
+    .form-heading {
+        font-size: 2rem;
+        color: var(--accent-color);
+        margin-top: 0;
+        margin-bottom: 10px;
+        font-weight: 700;
+    }
+
+    .form-subheading {
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+        margin-bottom: 30px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-label {
+        display: block;
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+        font-weight: 600;
+    }
+
+    .form-input {
+        width: 100%;
+        background-color: var(--input-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+        padding: 12px 16px;
+        color: var(--text-primary);
+        font-size: 1rem;
+        box-sizing: border-box;
+        transition: border-color 0.2s ease;
+    }
+
+    .form-input:focus {
+        outline: none;
+        border-color: var(--accent-color);
+    }
+
+    textarea.form-input {
+        resize: vertical;
+        min-height: 120px;
+    }
+
+    .submit-button {
+        display: inline-block;
+        width: 100%;
+        border: 1px solid var(--accent-color);
+        color: var(--accent-color);
+        padding: 14px;
+        font-size: 0.95rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        background: transparent;
+        transition: all 0.3s ease;
+        font-weight: 600;
+        margin-top: 10px;
+    }
+
+    .submit-button:hover {
+        background-color: var(--accent-color);
+        color: var(--bg-color);
+        cursor: pointer;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .contact-wrapper {
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+        
+        .contact-image-container {
+            min-height: 300px;
+            order: 2; /* Form comes first on mobile devices */
+        }
+    }
+</style>
+
+<div class="container">
+    <div class="contact-wrapper">
+        
+        <!-- Image Space (Matches layout format of image_b0e25c.png) -->
+        <div class="contact-image-container">
+            <img src="static\bab30ffddb9dfb2d89c242efb16b8252.jpg" alt="Contact Visual" class="contact-image">
+        </div>
+
+        <!-- Form Section -->
+        <div class="contact-form-container">
+            <h1 class="form-heading">Get in touch</h1>
+            <p class="form-subheading">Have a question or want to work together? Drop a message below.</p>
+            
+            <form action="/contact" method="POST">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="name" class="form-label">Name</label>
+                    <input type="text" id="name" name="name" class="form-input" required placeholder="Your Name">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone" class="form-label">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" class="form-input" placeholder="Your Phone Number">
+                </div>
+
+                <div class="form-group">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" id="email" name="email" class="form-input" required placeholder="your.email@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="message" class="form-label">Text</label>
+                    <textarea id="message" name="message" class="form-input" required placeholder="Your message..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-button">Send Message</button>
+            </form>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

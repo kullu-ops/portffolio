@@ -1,0 +1,411 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saksham Kulshrestha | Portfolio</title>
+    <style>
+        :root {
+            --bg-color: #0b0c10;
+            --secondary-bg: #1f2833;
+            --text-color: #c5a880; /* Elegant subtle gold/champagne tone */
+            --body-text: #c8c8c8;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--body-text);
+            line-height: 1.6;
+        }
+
+        section {
+            padding: 6rem 2rem 4rem 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 80vh;
+            gap: 4rem;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            color: var(--white);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content h1 span {
+            color: var(--text-color);
+        }
+
+        .hero-content h2 {
+            font-size: 1.5rem;
+            color: var(--body-text);
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-profile {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            color: #a0a0a0;
+        }
+
+        /* Profile Photo Card */
+        .profile-img-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .profile-card {
+            width: 320px;
+            height: 400px;
+            background-color: var(--secondary-bg);
+            border: 1px solid rgba(197, 168, 128, 0.2);
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .profile-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Buttons and Links */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            border: 1px solid var(--text-color);
+            color: var(--text-color);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            border-radius: 2px;
+        }
+
+        .btn:hover {
+            background-color: var(--text-color);
+            color: var(--bg-color);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--white);
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            width: 50px;
+            height: 2px;
+            background-color: var(--text-color);
+        }
+
+        /* Redirect Card Layout */
+        .card-link {
+            text-decoration: none;
+            display: block;
+            max-width: 500px;
+        }
+
+        .redirect-card {
+            background-color: var(--secondary-bg);
+            padding: 2.5rem;
+            border-radius: 4px;
+            border-top: 3px solid transparent;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .redirect-card:hover {
+            transform: translateY(-5px);
+            border-top: 3px solid var(--text-color);
+        }
+
+        .redirect-card h3 {
+            color: var(--white);
+            margin-bottom: 0.8rem;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .redirect-card h3 span {
+            color: var(--text-color);
+            transition: transform 0.3s ease;
+        }
+
+        .redirect-card:hover h3 span {
+            transform: translateX(5px);
+        }
+
+        .redirect-card p {
+            font-size: 1rem;
+            color: #a0a0a0;
+        }
+
+        /* Timeline/Experience Styling */
+        .experience-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+            border-left: 1px solid rgba(197, 168, 128, 0.3);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -5px;
+            top: 5px;
+            width: 9px;
+            height: 9px;
+            background-color: var(--text-color);
+            border-radius: 50%;
+        }
+
+        .timeline-date {
+            font-size: 0.85rem;
+            color: var(--text-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-title {
+            font-size: 1.2rem;
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .timeline-subtitle {
+            font-size: 0.95rem;
+            color: #a0a0a0;
+            margin-bottom: 0.8rem;
+        }
+
+        /* Skill Tags */
+        .skills-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .skill-group h3 {
+            color: var(--text-color);
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .tag {
+            background-color: rgba(197, 168, 128, 0.1);
+            color: var(--white);
+            padding: 0.4rem 1rem;
+            font-size: 0.85rem;
+            border-radius: 2px;
+            border: 1px solid rgba(197, 168, 128, 0.2);
+        }
+
+        /* Responsive design adjustments */
+        @media (max-width: 768px) {
+            .hero-section {
+                flex-direction: column-reverse;
+                text-align: center;
+                gap: 2rem;
+            }
+            .section-title::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            .section-title {
+                text-align: center;
+            }
+            .timeline-item {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Hero / About Section -->
+    <section id="about" class="hero-section" style="padding-top: 4rem;">
+        <div class="hero-content">
+            <h1>Hi, I am <span>Saksham Kulshrestha</span></h1>
+            <h2>Electronics & Communication Engineering Student</h2>
+            <p class="hero-profile">
+                Pre final year undergraduate student at LNMIIT Jaipur with a strong interest in Machine Learning and Data Science. Possess a solid understanding of ML fundamentals, neural networks, and Generative AI concepts. Actively seeking internship opportunities to apply technical skills in real-world projects.
+            </p>
+            <div class="links-container" style="margin-bottom: 2rem; display: flex; gap: 1.5rem;">
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=sakshamkulshresth12@gmail.com"  class="social-link" style="color: #c5a880; text-decoration: none;">Email</a>
+                <a href="https://www.linkedin.com/in/saksham-kulshrestha-abb863306/" class="social-link" style="color: #c5a880; text-decoration: none;">LinkedIn</a>
+                <a href="https://github.com/kullu-ops" class="social-link" style="color: #c5a880; text-decoration: none;">GitHub</a>
+            </div>
+            <a href="#experience" class="btn">View Experience</a>
+        </div>
+        
+        <!-- Designated Section for your Photo -->
+        <div class="profile-img-container">
+            <div class="profile-card">
+                <!-- Replace 'your-photo.jpg' with your actual image path -->
+                <img src="static\WhatsApp Image 2026-06-29 at 15.27.28.jpeg" alt="Saksham Kulshrestha" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="profile-placeholder" style="display: none; text-align: center; padding: 2rem;">
+                    <p style="font-size: 1.2rem; margin-bottom: 0.5rem; color: #c5a880;">[ Your Photo Here ]</p>
+                    <p style="font-size: 0.85rem; color: #a0a0a0;">Replace 'your-photo.jpg' with your actual image path.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Link Section (Replaced Projects List) -->
+    <section id="projects-showcase">
+        <h2 class="section-title">Projects</h2>
+        <a href="/about" class="card-link">
+            <div class="redirect-card">
+                <h3>View Featured Projects <span>&rarr;</span></h3>
+                <p>Explore my technical builds featuring Machine Learning systems, Data Science research, Natural Language Processing apps, and Blockchain experiments.</p>
+            </div>
+        </a>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <h2 class="section-title">Experience & Leadership</h2>
+        <div class="experience-timeline">
+          
+
+            <div class="timeline-item">
+                <div class="timeline-date">2024 - Present</div>
+                <div class="timeline-title">B.Tech in Electronics and Communication Engineering</div>
+                <div class="timeline-subtitle">LNMIIT, Jaipur | SGPA: 7.2/10</div>
+            </div>
+  
+            <div class="timeline-item">
+                <div class="timeline-date">Present</div>
+                <div class="timeline-title">Research Intern</div>
+                <div class="timeline-subtitle">IIT Delhi</div>
+                <p>Contributing to research and technical engineering solutions under professional academic guidance.</p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">Present</div>
+                <div class="timeline-title">Gym Coordinator</div>
+                <div class="timeline-subtitle">The LNM Institute of Information Technology, Jaipur</div>
+                <p>Managing sports/fitness facilities, supervising operations, and coordinating wellness initiatives for the student body.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">Club Leadership</div>
+                <div class="timeline-title">Core Member</div>
+                <div class="timeline-subtitle">Astronomy Club</div>
+                <p>Curated educational workshops and observation sessions, managing club resources and outreach. Spearheaded initiatives to increase engagement with space sciences through technical projects.</p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">Event Coordination</div>
+                <div class="timeline-title">Organizing Committee Member</div>
+                <div class="timeline-subtitle">LNM Hacks & Plinth Techno-Management Fest</div>
+                <p>Coordinated logistics, managed cross-functional workflows, and handled technical troubleshooting for national-level events.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2 class="section-title">Technical Expertise</h2>
+        <div class="skills-container">
+            
+            <div class="skill-group">
+                <h3>Programming Languages</h3>
+                <div class="tags">
+                    <div class="tag">Python</div>
+                    <div class="tag">Java</div>
+                    <div class="tag">JavaScript</div>
+                    <div class="tag">Solidity</div>
+                    <div class="tag">C</div>
+                </div>
+            </div>
+
+            <div class="skill-group">
+                <h3>ML & AI</h3>
+                <div class="tags">
+                    <div class="tag">Scikit-learn</div>
+                    <div class="tag">Pandas</div>
+                    <div class="tag">NumPy</div>
+                    <div class="tag">TensorFlow</div>
+                    <div class="tag">LangChain</div>
+                    <div class="tag">Generative AI</div>
+                </div>
+            </div>
+
+            <div class="skill-group">
+                <h3>Web & Blockchain</h3>
+                <div class="tags">
+                    <div class="tag">React.js</div>
+                    <div class="tag">Streamlit</div>
+                    <div class="tag">Smart Contracts</div>
+                    <div class="tag">Foundry</div>
+                    <div class="tag">Web3.js</div>
+                    <div class="tag">Django</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</body>
+</html>
+{% endblock %}

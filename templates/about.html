@@ -1,0 +1,234 @@
+{% extends 'base.html' %}
+
+{% block title %}About{% endblock %}
+
+{% block content %}
+   
+
+
+<style>
+    :root {
+        --bg-color: #0d0f12;
+        --card-bg: #14171c;
+        --text-primary: #ffffff;
+        --text-secondary: #a0aec0;
+        --accent-color: #d4af37; /* Warm gold matching image_b0e25c.png */
+        --accent-hover: #b8962e;
+        --border-color: #2d3748;
+    }
+
+    body {
+        background-color: var(--bg-color);
+        color: var(--text-primary);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+
+    .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 40px 20px;
+        text-align: center;
+    }
+
+    .header-section {
+        text-align: center;
+        margin-bottom: 60px;
+    }
+
+    .main-heading {
+        font-size: 2.5rem;
+        color: var(--accent-color);
+        margin-bottom: 20px;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+    }
+
+    .about-text {
+        font-size: 1.15rem;
+        line-height: 1.75;
+        color: var(--text-secondary);
+        max-width: 800px;
+        margin-bottom: 30px;
+        margin: 0 auto 30px auto;
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 30px;
+        margin-bottom: 60px;
+    }
+
+    .project-card {
+        background-color: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 30px;
+        text-decoration: none;
+        color: inherit;
+        transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .project-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent-color);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .project-title {
+        font-size: 1.4rem;
+        color: var(--text-primary);
+        margin-top: 0;
+        margin-bottom: 15px;
+        font-weight: 600;
+    }
+
+    .project-card:hover .project-title {
+        color: var(--accent-color);
+    }
+
+    .project-description {
+        font-size: 0.95rem;
+        color: var(--text-secondary);
+        line-height: 1.6;
+        margin-bottom: 20px;
+        flex-grow: 1;
+    }
+
+    .project-bullet {
+        margin: 0 0 8px 0;
+        padding-left: 12px;
+        position: relative;
+    }
+
+    .project-bullet::before {
+        content: "•";
+        color: var(--accent-color);
+        position: absolute;
+        left: 0;
+    }
+
+    .card-footer {
+        display: flex;
+        align-items: center;
+        font-size: 0.85rem;
+        color: var(--accent-color);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .card-footer svg {
+        margin-left: 5px;
+        transition: transform 0.2s ease;
+    }
+
+    .project-card:hover .card-footer svg {
+        transform: translateX(4px);
+    }
+
+    /* Contact CTA Section */
+    .contact-cta {
+        border-top: 1px solid var(--border-color);
+        padding-top: 40px;
+        text-align: left;
+    }
+
+    .cta-button {
+        display: inline-block;
+        border: 1px solid var(--accent-color);
+        color: var(--accent-color);
+        padding: 12px 28px;
+        font-size: 0.95rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        text-decoration: none;
+        background: transparent;
+        transition: all 0.3s ease;
+        font-weight: 600;
+    }
+
+    .cta-button:hover {
+        background-color: var(--accent-color);
+        color: var(--bg-color);
+        cursor: pointer;
+    }
+</style>
+
+<div class="container">
+    <!-- Header / About Me Summary -->
+    <header class="header-section">
+        <h1 class="main-heading">About me and my projects</h1>
+        <p class="about-text">
+            Pre-final year undergraduate student at LNMIIT Jaipur with a strong interest in Machine Learning and Data Science. 
+            Possess a solid understanding of ML fundamentals, neural networks, and Generative AI concepts. 
+            Actively seeking internship opportunities to apply technical skills in real-world projects.
+        </p>
+    </header>
+
+    <!-- Projects Section -->
+    <main class="projects-grid">
+        
+        <!-- Project 1: AI Chatbot Search Engine -->
+        <a href="https://github.com" class="project-card" target="_blank" rel="noopener noreferrer">
+            <div>
+                <h2 class="project-title">AI Chatbot Search Engine</h2>
+                <div class="project-description">
+                    <p class="project-bullet">Built an AI-powered chatbot integrated with search functionality using LLM APIs.</p>
+                    <p class="project-bullet">Implemented prompt engineering techniques to improve contextual and relevant responses.</p>
+                    <p class="project-bullet">Integrated semantic search to enhance query understanding and retrieval accuracy.</p>
+                </div>
+            </div>
+            <div class="card-footer">
+                View Project 
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </div>
+        </a>
+
+        <!-- Project 2: House Price Prediction -->
+        <a href="https://github.com" class="project-card" target="_blank" rel="noopener noreferrer">
+            <div>
+                <h2 class="project-title">House Price Prediction</h2>
+                <div class="project-description">
+                    <p class="project-bullet">Developed regression models using Linear Regression and Random Forest.</p>
+                    <p class="project-bullet">Performed data preprocessing, feature scaling, and exploratory data analysis.</p>
+                    <p class="project-bullet">Achieved improved prediction accuracy through feature engineering and model tuning.</p>
+                </div>
+            </div>
+            <div class="card-footer">
+                View Project 
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </div>
+        </a>
+
+        <!-- Project 3: SMS Spam Detection -->
+        <a href="https://github.com" class="project-card" target="_blank" rel="noopener noreferrer">
+            <div>
+                <h2 class="project-title">SMS Spam Detection</h2>
+                <div class="project-description">
+                    <p class="project-bullet">Built a text classification model using NLP techniques and Naive Bayes/SVM.</p>
+                    <p class="project-bullet">Handled tokenization, stopword removal, and TF-IDF vectorization.</p>
+                    <p class="project-bullet">Evaluated model performance using precision, recall, and F1-score metrics.</p>
+                </div>
+            </div>
+            <div class="card-footer">
+                View Project 
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </div>
+        </a>
+
+    </main>
+
+    <!-- Contact CTA Footer -->
+    <section class="contact-cta">
+        <a href="/contact" class="cta-button">Contact Me</a>
+    </section>
+</div>
+
+{% endblock %}
